@@ -228,12 +228,12 @@ func ValidateMetric(metric v1alpha1.Metric) error {
 		return fmt.Errorf("interval must be specified when count > 1")
 	}
 	if metric.Interval != "" {
-		if interval, err := metric.Interval.Duration(); err != nil {
+		if _, err := metric.Interval.Duration(); err != nil {
 			return fmt.Errorf("invalid interval string: %v", err)
 		}
 	}
 	if metric.InitialDelay != "" {
-		if initialDelay, err := metric.InitialDelay.Duration(); err != nil {
+		if _, err := metric.InitialDelay.Duration(); err != nil {
 			return fmt.Errorf("invalid startDelay string: %v", err)
 		}
 	}
