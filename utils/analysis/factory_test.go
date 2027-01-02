@@ -209,8 +209,8 @@ func TestValidateMetrics(t *testing.T) {
 	t.Run("Ensure negative count as numeric string is rejected", func(t *testing.T) {
 		count := intstr.FromString("-5")
 		metrics := []v1alpha1.Metric{{
-			Name: "foo",
-			Count: &count,
+			Name:     "foo",
+			Count:    &count,
 			Provider: v1alpha1.MetricProvider{Prometheus: &v1alpha1.PrometheusMetric{}},
 		}}
 		err := ValidateMetrics(metrics)
