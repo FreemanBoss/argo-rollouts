@@ -145,29 +145,50 @@ func ValidateMetrics(metrics []v1alpha1.Metric) error {
 	return nil
 }
 
+// ValidateMetricValues rejects negative count, interval and initialDelay values.
+// It is safe to call after secret-backed arguments have been resolved, when
+// count may still be represented as a numeric string.
+func ValidateMetricValues(metric v1alpha1.Metric) error {
+	if metric.Count != nil {
+		count := metric.Count.IntValue()
+		if parsed, err := strconv.Atoi(strings.TrimSpace(metric.Count.StrVal)); err == nil {
+			count = parsed
+		}
+		if count < 0 {
+			return fmt.Errorf("count must be >= 0")
+		}
+	}
+	if interval, err := metric.Interval.Duration(); err == nil && interval < 0 {
+		return fmt.Errorf("interval must be >= 0")
+	}
+	if initialDelay, err := metric.InitialDelay.Duration(); err == nil && initialDelay < 0 {
+		return fmt.Errorf("initialDelay must be >= 0")
+	}
+	return nil
+}
+
 // ValidateMetric validates a single metric spec
 func ValidateMetric(metric v1alpha1.Metric) error {
-	count := 0
+	if err := ValidateMetricValues(metric); err != nil {
+		return err
+	}
+	var count int
 	if metric.Count != nil {
 		count = metric.Count.IntValue()
+		if parsed, err := strconv.Atoi(strings.TrimSpace(metric.Count.StrVal)); err == nil {
+			count = parsed
+		}
 	}
-
-	failureLimit := 0
+	var failureLimit, consecutiveSuccessLimit, inconclusiveLimit int
 	if metric.FailureLimit != nil {
 		failureLimit = metric.FailureLimit.IntValue()
 	}
-
-	consecutiveSuccessLimit := 0
 	if metric.ConsecutiveSuccessLimit != nil {
 		consecutiveSuccessLimit = metric.ConsecutiveSuccessLimit.IntValue()
 	}
-
-	inconclusiveLimit := 0
 	if metric.InconclusiveLimit != nil {
 		inconclusiveLimit = metric.InconclusiveLimit.IntValue()
 	}
-
-	// Negative value checks
 	if consecutiveSuccessLimit < 0 {
 		return fmt.Errorf("consecutiveSuccessLimit must be >= 0")
 	}
