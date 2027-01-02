@@ -346,6 +346,9 @@ func (c *Controller) resolveArgs(tasks []metricTask, args []v1alpha1.Argument, n
 		if err != nil {
 			return nil, nil, err
 		}
+		if err := analysisutil.ValidateMetricValues(*resolvedMetric); err != nil {
+			return nil, nil, err
+		}
 		tasks[i].metric = *resolvedMetric
 	}
 
