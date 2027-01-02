@@ -389,7 +389,7 @@ func TestGenerateMetricTasksHonorResumeAt(t *testing.T) {
 	}
 }
 
-// TestGenerateMetricTasksError ensures we generate a task when have a measurement which was errored
+// TestGenerateMetricTasksErrorShortInterval ensures a shorter configured interval is honoured on error retry.
 
 func TestGenerateMetricTasksErrorShortInterval(t *testing.T) {
 	// A metric configured with an interval shorter than DefaultErrorRetryInterval
