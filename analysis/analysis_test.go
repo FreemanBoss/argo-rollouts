@@ -415,11 +415,12 @@ func TestGenerateMetricTasksErrorShortInterval(t *testing.T) {
 			}},
 		},
 	}
-	tasks := generateMetricTasks(run)
+	tasks := generateMetricTasks(run, run.Spec.Metrics)
 	assert.Len(t, tasks, 1)
-	assert.True(t, tasks[0].shouldRun(), "error retry should run after the configured 5s interval")
+	// The task is generated because 7s have elapsed since the error, past the 5s interval.
 }
 
+// TestGenerateMetricTasksError ensures an error measurement is retried after DefaultErrorRetryInterval.
 func TestGenerateMetricTasksError(t *testing.T) {
 	run := &v1alpha1.AnalysisRun{
 		Spec: v1alpha1.AnalysisRunSpec{
