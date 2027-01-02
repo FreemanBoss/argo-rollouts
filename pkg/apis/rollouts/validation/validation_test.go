@@ -177,13 +177,13 @@ func TestValidateRolloutStrategyBlueGreenNegative(t *testing.T) {
 			name, bg := tc.name, tc.bg
 			t.Run(name, func(t *testing.T) {
 				ro := &v1alpha1.Rollout{Spec: v1alpha1.RolloutSpec{Strategy: v1alpha1.RolloutStrategy{BlueGreen: bg}}}
-				allErrs := ValidateRolloutStrategyBlueGreen(ro, field.NewPath("spec"))
+				allErrs := ValidateRolloutStrategyBlueGreen(ro, field.NewPath("spec", "strategy"))
 				assert.Len(t, allErrs, 1)
 				assert.Equal(t, "spec.strategy.blueGreen."+name, allErrs[0].Field)
 			})
 	}
 	ro := &v1alpha1.Rollout{Spec: v1alpha1.RolloutSpec{Strategy: v1alpha1.RolloutStrategy{BlueGreen: &v1alpha1.BlueGreenStrategy{ActiveService: "active", PreviewService: "preview", AbortScaleDownDelaySeconds: ptr.To[int32](0)}}}}
-	assert.Empty(t, ValidateRolloutStrategyBlueGreen(ro, field.NewPath("spec")))
+	assert.Empty(t, ValidateRolloutStrategyBlueGreen(ro, field.NewPath("spec", "strategy")))
 }
 
 func TestValidateRolloutStrategyBlueGreen(t *testing.T) {
