@@ -152,7 +152,7 @@ func ValidateMetricValues(metric v1alpha1.Metric) error {
 	if metric.Count != nil {
 		count := metric.Count.IntValue()
 		if parsed, err := strconv.Atoi(strings.TrimSpace(metric.Count.StrVal)); err == nil {
-			count = int32(parsed)
+			count = parsed
 		}
 		if count < 0 {
 			return fmt.Errorf("count must be >= 0")
@@ -172,14 +172,14 @@ func ValidateMetric(metric v1alpha1.Metric) error {
 	if err := ValidateMetricValues(metric); err != nil {
 		return err
 	}
-	var count int32
+	var count int
 	if metric.Count != nil {
 		count = metric.Count.IntValue()
 		if parsed, err := strconv.Atoi(strings.TrimSpace(metric.Count.StrVal)); err == nil {
-			count = int32(parsed)
+			count = parsed
 		}
 	}
-	var failureLimit, consecutiveSuccessLimit, inconclusiveLimit int32
+	var failureLimit, consecutiveSuccessLimit, inconclusiveLimit int
 	if metric.FailureLimit != nil {
 		failureLimit = metric.FailureLimit.IntValue()
 	}
