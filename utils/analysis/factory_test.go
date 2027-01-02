@@ -206,6 +206,16 @@ func TestValidateMetrics(t *testing.T) {
 		spec := v1alpha1.AnalysisTemplateSpec{Metrics: []v1alpha1.Metric{{Name: "negative-count", Count: &count, Provider: v1alpha1.MetricProvider{Prometheus: &v1alpha1.PrometheusMetric{}}}}}
 		assert.EqualError(t, ValidateMetrics(spec.Metrics), "metrics[0]: count must be >= 0")
 	})
+	t.Run("Ensure negative count as numeric string is rejected", func(t *testing.T) {
+		count := intstr.FromString("-5")
+		metrics := []v1alpha1.Metric{{
+			Name: "foo",
+			Count: &count,
+			Provider: v1alpha1.MetricProvider{Prometheus: &v1alpha1.PrometheusMetric{}},
+		}}
+		err := ValidateMetrics(metrics)
+		assert.EqualError(t, err, "metrics[0]: count must be >= 0")
+	})
 	t.Run("Ensure negative interval is invalid", func(t *testing.T) {
 		spec := v1alpha1.AnalysisTemplateSpec{Metrics: []v1alpha1.Metric{{Name: "negative-interval", Interval: "-10s", Provider: v1alpha1.MetricProvider{Prometheus: &v1alpha1.PrometheusMetric{}}}}}
 		assert.EqualError(t, ValidateMetrics(spec.Metrics), "metrics[0]: interval must be >= 0")
