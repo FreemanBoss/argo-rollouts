@@ -69,7 +69,7 @@ func newRun() *v1alpha1.AnalysisRun {
 			MetricResults: []v1alpha1.MetricResult{
 				{
 					Name:  "metric1",
-					Phase: v1alpha1.AnalysisPhaseRunning,
+					Phase:        v1alpha1.AnalysisPhaseRunning,
 					Measurements: []v1alpha1.Measurement{{
 						Value:      "1",
 						Phase:      v1alpha1.AnalysisPhaseSuccessful,
@@ -178,7 +178,7 @@ func TestGenerateMetricTasksInterval(t *testing.T) {
 			Phase: v1alpha1.AnalysisPhaseRunning,
 			MetricResults: []v1alpha1.MetricResult{{
 				Name:  "success-rate",
-				Phase: v1alpha1.AnalysisPhaseRunning,
+				Phase:        v1alpha1.AnalysisPhaseRunning,
 				Measurements: []v1alpha1.Measurement{{
 					Value:      "99",
 					Phase:      v1alpha1.AnalysisPhaseSuccessful,
@@ -281,7 +281,7 @@ func TestGenerateMetricTasksIncomplete(t *testing.T) {
 			Phase: v1alpha1.AnalysisPhaseRunning,
 			MetricResults: []v1alpha1.MetricResult{{
 				Name:  "success-rate",
-				Phase: v1alpha1.AnalysisPhaseRunning,
+				Phase:        v1alpha1.AnalysisPhaseRunning,
 				Measurements: []v1alpha1.Measurement{{
 					Value:     "99",
 					Phase:     v1alpha1.AnalysisPhaseSuccessful,
@@ -361,7 +361,7 @@ func TestGenerateMetricTasksHonorResumeAt(t *testing.T) {
 			MetricResults: []v1alpha1.MetricResult{
 				{
 					Name:  "success-rate",
-					Phase: v1alpha1.AnalysisPhaseRunning,
+					Phase:        v1alpha1.AnalysisPhaseRunning,
 					Measurements: []v1alpha1.Measurement{{
 						Value:     "99",
 						Phase:     v1alpha1.AnalysisPhaseSuccessful,
@@ -370,7 +370,7 @@ func TestGenerateMetricTasksHonorResumeAt(t *testing.T) {
 					}},
 				}, {
 					Name:  "success-rate2",
-					Phase: v1alpha1.AnalysisPhaseRunning,
+					Phase:        v1alpha1.AnalysisPhaseRunning,
 					Measurements: []v1alpha1.Measurement{{
 						Value:     "99",
 						Phase:     v1alpha1.AnalysisPhaseSuccessful,
@@ -509,7 +509,7 @@ func TestAssessRunStatusUpdateResult(t *testing.T) {
 			MetricResults: []v1alpha1.MetricResult{
 				{
 					Name:  "sleep-infinity",
-					Phase: v1alpha1.AnalysisPhaseRunning,
+					Phase:        v1alpha1.AnalysisPhaseRunning,
 					Measurements: []v1alpha1.Measurement{{
 						Phase:     v1alpha1.AnalysisPhaseRunning,
 						StartedAt: timePtr(metav1.NewTime(time.Now().Add(-60 * time.Second))),
@@ -879,7 +879,7 @@ func TestCalculateNextReconcileTimeInterval(t *testing.T) {
 			Phase: v1alpha1.AnalysisPhaseRunning,
 			MetricResults: []v1alpha1.MetricResult{{
 				Name:  "success-rate",
-				Phase: v1alpha1.AnalysisPhaseRunning,
+				Phase:        v1alpha1.AnalysisPhaseRunning,
 				Measurements: []v1alpha1.Measurement{{
 					Value:      "99",
 					Phase:      v1alpha1.AnalysisPhaseSuccessful,
@@ -931,7 +931,7 @@ func TestCalculateNextReconcileTimeInitialDelay(t *testing.T) {
 			StartedAt: &nowMinus30,
 			MetricResults: []v1alpha1.MetricResult{{
 				Name:  "success-rate",
-				Phase: v1alpha1.AnalysisPhaseRunning,
+				Phase:        v1alpha1.AnalysisPhaseRunning,
 				Measurements: []v1alpha1.Measurement{{
 					Value:      "99",
 					Phase:      v1alpha1.AnalysisPhaseSuccessful,
@@ -998,7 +998,7 @@ func TestCalculateNextReconcileEarliestMetric(t *testing.T) {
 			MetricResults: []v1alpha1.MetricResult{
 				{
 					Name:  "success-rate",
-					Phase: v1alpha1.AnalysisPhaseRunning,
+					Phase:        v1alpha1.AnalysisPhaseRunning,
 					Measurements: []v1alpha1.Measurement{{
 						Value:      "99",
 						Phase:      v1alpha1.AnalysisPhaseSuccessful,
@@ -1008,7 +1008,7 @@ func TestCalculateNextReconcileEarliestMetric(t *testing.T) {
 				},
 				{
 					Name:  "latency",
-					Phase: v1alpha1.AnalysisPhaseRunning,
+					Phase:        v1alpha1.AnalysisPhaseRunning,
 					Measurements: []v1alpha1.Measurement{{
 						Value:      "1",
 						Phase:      v1alpha1.AnalysisPhaseSuccessful,
@@ -1038,7 +1038,7 @@ func TestCalculateNextReconcileHonorResumeAt(t *testing.T) {
 			Phase: v1alpha1.AnalysisPhaseRunning,
 			MetricResults: []v1alpha1.MetricResult{{
 				Name:  "success-rate",
-				Phase: v1alpha1.AnalysisPhaseRunning,
+				Phase:        v1alpha1.AnalysisPhaseRunning,
 				Measurements: []v1alpha1.Measurement{{
 					Value:     "99",
 					Phase:     v1alpha1.AnalysisPhaseSuccessful,
@@ -1193,7 +1193,7 @@ func TestReconcileAnalysisRunResumeInProgress(t *testing.T) {
 			Phase: v1alpha1.AnalysisPhaseRunning,
 			MetricResults: []v1alpha1.MetricResult{{
 				Name:  "test",
-				Phase: v1alpha1.AnalysisPhaseRunning,
+				Phase:        v1alpha1.AnalysisPhaseRunning,
 				Measurements: []v1alpha1.Measurement{{
 					Phase:     v1alpha1.AnalysisPhaseRunning,
 					StartedAt: timePtr(metav1.NewTime(time.Now().Add(-60 * time.Second))),
@@ -1350,7 +1350,7 @@ func TestGarbageCollectArgResolution(t *testing.T) {
 			MetricResults: []v1alpha1.MetricResult{
 				{
 					Name:  "metric1",
-					Phase: v1alpha1.AnalysisPhaseRunning,
+					Phase:        v1alpha1.AnalysisPhaseRunning,
 					Measurements: []v1alpha1.Measurement{
 						{
 							Value:      "1",
@@ -2001,7 +2001,7 @@ func TestAssessRunStatusWithMixedMetrics(t *testing.T) {
 					Name:         "run-forever",
 					Inconclusive: 1,
 					DryRun:       false,
-					Phase: v1alpha1.AnalysisPhaseRunning,
+					Phase:        v1alpha1.AnalysisPhaseRunning,
 					Measurements: []v1alpha1.Measurement{{
 						Phase:     v1alpha1.AnalysisPhaseRunning,
 						StartedAt: timePtr(metav1.NewTime(time.Now().Add(-60 * time.Second))),
