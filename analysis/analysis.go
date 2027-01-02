@@ -262,10 +262,10 @@ func generateMetricTasks(run *v1alpha1.AnalysisRun, metrics []v1alpha1.Metric) [
 					interval = min(parsedInterval, DefaultErrorRetryInterval)
 				}
 			}
-		} else if metric.Interval != "" {
-			parsedInterval, err := parseMetricInterval(*logCtx, metric.Interval)
-			if err != nil {
-				continue
+				} else if metric.Interval != "" {
+					parsedInterval, err := parseMetricInterval(*logCtx, metric.Interval)
+					if err != nil {
+						continue
 			}
 			interval = parsedInterval
 		}
@@ -785,11 +785,11 @@ func calculateNextReconcileTime(run *v1alpha1.AnalysisRun, metrics []v1alpha1.Me
 			interval = DefaultErrorRetryInterval
 			if metric.Interval != "" {
 			if parsedInterval, err := parseMetricInterval(*logCtx, metric.Interval); err == nil {
-					interval = min(parsedInterval, DefaultErrorRetryInterval)
+						interval = min(parsedInterval, DefaultErrorRetryInterval)
+					}
 				}
-			}
-		} else if metric.Interval != "" {
-			parsedInterval, err := parseMetricInterval(*logCtx, metric.Interval)
+			} else if metric.Interval != "" {
+				parsedInterval, err := parseMetricInterval(*logCtx, metric.Interval)
 			if err != nil {
 				continue
 			}
