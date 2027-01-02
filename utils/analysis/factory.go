@@ -145,31 +145,49 @@ func ValidateMetrics(metrics []v1alpha1.Metric) error {
 	return nil
 }
 
+// ValidateMetricValues rejects negative count, interval and initialDelay values.
+// It is safe to call after secret-backed arguments have been resolved, when
+// count may still be represented as a numeric string.
+func ValidateMetricValues(metric v1alpha1.Metric) error {
+	if metric.Count != nil {
+		count := metric.Count.IntValue()
+		if parsed, err := strconv.Atoi(strings.TrimSpace(metric.Count.StrVal)); err == nil {
+			count = int32(parsed)
+		}
+		if count < 0 {
+			return fmt.Errorf("metric.count must not be negative")
+		}
+	}
+	if interval, err := metric.IntervalDuration(); err == nil && interval < 0 {
+		return fmt.Errorf("metric.interval must not be negative")
+	}
+	if initialDelay, err := metric.InitialDelayDuration(); err == nil && initialDelay < 0 {
+		return fmt.Errorf("metric.initialDelay must not be negative")
+	}
+	return nil
+}
+
 // ValidateMetric validates a single metric spec
 func ValidateMetric(metric v1alpha1.Metric) error {
-	count := 0
+	if err := ValidateMetricValues(metric); err != nil {
+		return err
+	}
+	var count int32
 	if metric.Count != nil {
 		count = metric.Count.IntValue()
+		if parsed, err := strconv.Atoi(strings.TrimSpace(metric.Count.StrVal)); err == nil {
+			count = int32(parsed)
+		}
 	}
-
-	failureLimit := 0
+	var failureLimit, consecutiveSuccessLimit, inconclusiveLimit int32
 	if metric.FailureLimit != nil {
 		failureLimit = metric.FailureLimit.IntValue()
 	}
-
-	consecutiveSuccessLimit := 0
 	if metric.ConsecutiveSuccessLimit != nil {
 		consecutiveSuccessLimit = metric.ConsecutiveSuccessLimit.IntValue()
 	}
-
-	inconclusiveLimit := 0
 	if metric.InconclusiveLimit != nil {
 		inconclusiveLimit = metric.InconclusiveLimit.IntValue()
-	}
-
-	// Negative value checks
-	if count < 0 {
-		return fmt.Errorf("count must be >= 0")
 	}
 	if consecutiveSuccessLimit < 0 {
 		return fmt.Errorf("consecutiveSuccessLimit must be >= 0")
@@ -212,15 +230,11 @@ func ValidateMetric(metric v1alpha1.Metric) error {
 	if metric.Interval != "" {
 		if interval, err := metric.Interval.Duration(); err != nil {
 			return fmt.Errorf("invalid interval string: %v", err)
-		} else if interval < 0 {
-			return fmt.Errorf("interval must be >= 0")
 		}
 	}
 	if metric.InitialDelay != "" {
 		if initialDelay, err := metric.InitialDelay.Duration(); err != nil {
 			return fmt.Errorf("invalid startDelay string: %v", err)
-		} else if initialDelay < 0 {
-			return fmt.Errorf("initialDelay must be >= 0")
 		}
 	}
 
