@@ -306,7 +306,7 @@ func TestGenerateMetricTasksHonorInitialDelay(t *testing.T) {
 		Spec: v1alpha1.AnalysisRunSpec{
 			Metrics: []v1alpha1.Metric{
 				{
-					Name:         "success-rate",
+					Name:  "success-rate",
 					InitialDelay: "20s",
 				},
 			},
@@ -573,7 +573,7 @@ func TestAssessMetricStatusInFlightMeasurement(t *testing.T) {
 func TestAssessMetricStatusFailureLimit(t *testing.T) { // max failures
 	failureLimit := intstr.FromInt(2)
 	metric := v1alpha1.Metric{
-		Name:         "success-rate",
+		Name:  "success-rate",
 		FailureLimit: &failureLimit,
 		Interval:     "60s",
 	}
@@ -2001,7 +2001,7 @@ func TestAssessRunStatusWithMixedMetrics(t *testing.T) {
 					Name:         "run-forever",
 					Inconclusive: 1,
 					DryRun:       false,
-					Phase:        v1alpha1.AnalysisPhaseRunning,
+					Phase: v1alpha1.AnalysisPhaseRunning,
 					Measurements: []v1alpha1.Measurement{{
 						Phase:     v1alpha1.AnalysisPhaseRunning,
 						StartedAt: timePtr(metav1.NewTime(time.Now().Add(-60 * time.Second))),
@@ -2801,18 +2801,18 @@ func TestResolveArgsRejectsSharedSecretWhenNamespaceUnset(t *testing.T) {
 
 func TestGenerateMetricTasksErrorShortInterval(t *testing.T) {
 	run := &v1alpha1.AnalysisRun{
-		Spec:   v1alpha1.AnalysisRunSpec{
+		Spec: v1alpha1.AnalysisRunSpec{
 			Metrics: []v1alpha1.Metric{{
 				Name:     "success-rate",
 				Interval: "5s",
 			}},
 		},
 		Status: v1alpha1.AnalysisRunStatus{
-			Phase:         v1alpha1.AnalysisPhaseRunning,
+			Phase: v1alpha1.AnalysisPhaseRunning,
 			MetricResults: []v1alpha1.MetricResult{{
-				Name:         "success-rate",
-				Phase:        v1alpha1.AnalysisPhaseRunning,
-				Error:        1,
+				Name:  "success-rate",
+				Phase: v1alpha1.AnalysisPhaseRunning,
+				Error: 1,
 				Measurements: []v1alpha1.Measurement{{
 					Phase:      v1alpha1.AnalysisPhaseError,
 					StartedAt:  timePtr(metav1.NewTime(time.Now().Add(-7 * time.Second))),
