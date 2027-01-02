@@ -158,10 +158,10 @@ func ValidateMetricValues(metric v1alpha1.Metric) error {
 			return fmt.Errorf("metric.count must not be negative")
 		}
 	}
-	if interval, err := metric.IntervalDuration(); err == nil && interval < 0 {
+	if interval, err := metric.Interval.Duration(); err == nil && interval < 0 {
 		return fmt.Errorf("metric.interval must not be negative")
 	}
-	if initialDelay, err := metric.InitialDelayDuration(); err == nil && initialDelay < 0 {
+	if initialDelay, err := metric.InitialDelay.Duration(); err == nil && initialDelay < 0 {
 		return fmt.Errorf("metric.initialDelay must not be negative")
 	}
 	return nil
